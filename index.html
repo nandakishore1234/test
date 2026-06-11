@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Voysta with Wave Animation</title>
+    <style>
+        body {
+            padding: 40px;
+            background: #f5f5f5;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .instructions {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .steps {
+            margin: 20px 0;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            background: #0066ff;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🎯 Voysta Voice Assistant with Wave Animation</h1>
+
+    <div class="instructions">
+        <h3>Test Instructions:</h3>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div>Look for the blue button in the bottom-right corner</div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div>Click it to simulate starting a voice call</div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div>Watch the popup appear with the avatar</div>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div>See circular waves animate behind the avatar</div>
+            </div>
+            <div class="step">
+                <div class="step-number">5</div>
+                <div>Click the microphone button to test pulse animation</div>
+            </div>
+            <div class="step">
+                <div class="step-number">6</div>
+                <div>Click the button again to end the call</div>
+            </div>
+        </div>
+
+        <p style="color: #666; font-size: 14px; margin-top: 20px;">
+            <strong>To connect to the agent:</strong><br>
+            1) Backend running (e.g. <code>uvicorn</code> on port 8000).<br>
+            2) Agent worker running (<code>npm run dev</code> in <code>cloud-telephony/agent</code>).<br>
+            3) <code>data-backend-url</code> below must match your backend (e.g. http://127.0.0.1:8000).<br>
+            4) <code>data-agent-token</code> must be a valid agent token for an active agent.<br>
+            5) Serve this page from a local server (e.g. <code>python -m http.server 8080</code>) and add <code>http://localhost:8080</code> to backend <code>BACKEND_CORS_ORIGINS</code> in .env.
+        </p>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px;">
+        <p>The wave animation is now fully integrated into your code!</p>
+        <p>When a call is active, expanding circular waves will appear behind the avatar.</p>
+    </div>
+
+    <!--
+      data-backend-url: where your API runs (local or server).
+      data-agent-token: agent token from that backend.
+      data-agent-join-timeout: (optional) seconds to wait for agent to join, e.g. "90". Default 60.
+      data-ring-sound-url: (optional) URL for ring sound when call is connecting, e.g. "./ring.mp3".
+      data-sounds: "always" (default) = loop background music for the whole active call; "off" disables it.
+      data-call-music-url: (optional) URL for that loop; defaults to ./call-music.mp3 next to this script.
+      data-call-music-volume: (optional) 0–1, default 0.22 (quiet under voice).
+    -->
+    <script src="./voysta-popup-embed.js"
+            data-backend-url="http://localhost:8000"
+            data-agent-join-timeout="90"
+            data-sounds="always"
+            data-agent-token="agt_3tg0frmkqd4fwa81ewdm28v4cb69tl9q_183c"></script>
+</body>
+
+</html>
